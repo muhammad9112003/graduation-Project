@@ -1,0 +1,219 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نتائج البحث عن: {{ input_movie_name }}">
+    <title>نتائج البحث - {{ input_movie_name }}</title>
+    <link rel="shortcut icon" href="{% static 'logo.ico' %}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            direction: rtl;
+        }
+        .page {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .back-btn {
+            text-decoration: none;
+            color: #fff;
+            background: #4f46e5;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        .summary {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 0.9rem;
+            margin-bottom: 0.9rem;
+            color: #cbd5e1;
+        }
+        .results-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+        .item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.8rem;
+            min-height: 220px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+        .item:hover {
+            transform: translateY(-3px);
+            border-color: #6366f1;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+        }
+        .movie-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            line-height: 1.45;
+            min-height: 2.9em;
+        }
+        .release-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-bottom: 0.45rem;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(129, 140, 248, 0.45);
+            color: #e2e8f0;
+            border-radius: 999px;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .meta {
+            color: #cbd5e1;
+            font-size: 0.84rem;
+            display: grid;
+            gap: 0.4rem;
+        }
+        .meta-line {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 0.32rem 0.5rem;
+        }
+        .actions {
+            display: flex;
+            gap: 0.45rem;
+            margin-top: auto;
+        }
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.2));
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0.8rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .item:hover .card-overlay {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .details-btn {
+            text-decoration: none;
+            background: #6366f1;
+            color: #fff;
+            border: 1px solid #818cf8;
+            padding: 0.45rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn {
+            text-decoration: none;
+            font-size: 0.82rem;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            flex: 1;
+            text-align: center;
+        }
+        .btn.primary {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #fff;
+        }
+        .empty {
+            text-align: center;
+            color: #cbd5e1;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 2rem 1rem;
+        }
+        @media (max-width: 1200px) {
+            .results-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 900px) {
+            .results-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 620px) {
+            .results-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="topbar">
+        <div class="title">نتائج البحث</div>
+        <a href="/" class="back-btn">بحث جديد</a>
+    </div>
+
+    <div class="summary">
+        البحث: <strong>{{ input_movie_name }}</strong> — عدد النتائج: <strong>{{ total_recommendations|default:"0" }}</strong>
+    </div>
+
+    {% if recommended_movies %}
+    <div class="results-list">
+        {% for movie in recommended_movies %}
+        <article class="item">
+            <div>
+                <h2 class="movie-name">{{ movie.title }}</h2>
+                <div class="release-badge"><span>📅</span><span>{{ movie.release_date|default:"غير متوفر" }}</span></div>
+                <div class="meta">
+                    <div class="meta-line"><span>⭐</span><span>{{ movie.rating }}</span></div>
+                    <div class="meta-line"><span>🎭</span><span>{{ movie.genres }}</span></div>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="{{ movie.google_link }}" target="_blank" rel="noopener noreferrer" class="btn primary">🔍 Google</a>
+                {% if movie.imdb_link %}
+                <a href="{{ movie.imdb_link }}" target="_blank" rel="noopener noreferrer" class="btn">⭐ IMDb</a>
+                {% endif %}
+            </div>
+            <div class="card-overlay">
+                <a class="details-btn" href="{% url 'recommender:movie_details' %}?title={{ movie.title|urlencode }}">عرض التفاصيل</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+        <h2>لا توجد نتائج</h2>
+        <p>جرّب كلمة بحث مختلفة.</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
