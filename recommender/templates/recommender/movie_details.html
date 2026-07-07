@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }} - تفاصيل الفيلم</title>
+    <link rel="shortcut icon" href="{% static 'logo.ico' %}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            direction: rtl;
+            min-height: 100vh;
+        }
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.2rem;
+        }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .back {
+            text-decoration: none;
+            color: #fff;
+            background: #4f46e5;
+            border: 1px solid #6366f1;
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.9rem;
+        }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.9rem;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .meta-item {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 0.55rem 0.7rem;
+            color: #cbd5e1;
+            font-size: 0.92rem;
+        }
+        .label {
+            color: #94a3b8;
+            margin-left: 0.35rem;
+        }
+        .poster {
+            width: min(320px, 100%);
+            border-radius: 12px;
+            border: 1px solid #334155;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            aspect-ratio: 2 / 3;
+            background: #0f172a;
+        }
+        .hero-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .detail-actions {
+            display: flex;
+            gap: 0.55rem;
+            margin-top: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .link-btn {
+            text-decoration: none;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+        .link-btn.primary {
+            background: #4f46e5;
+            border-color: #6366f1;
+            color: #fff;
+        }
+        @media (max-width: 700px) {
+            .meta-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="top">
+            <h2>تفاصيل الفيلم</h2>
+            <a href="javascript:history.back()" class="back">رجوع</a>
+        </div>
+
+        <section class="card">
+            <div class="hero-row">
+                {% if movie.new_poster_url or movie.poster_url %}
+                <img class="poster" src="{% url 'recommender:poster_proxy' %}?url={{ movie.new_poster_url|default:movie.poster_url|urlencode }}" alt="{{ movie.title }}">
+                {% endif %}
+                <div style="flex: 1; min-width: 220px;">
+                    <h1>{{ movie.title }}</h1>
+                    <div class="meta-grid">
+                <div class="meta-item"><span class="label">⭐ التقييم:</span>{{ movie.rating }}</div>
+                <div class="meta-item"><span class="label">📅 سنة الإصدار:</span>{{ movie.release_date }}</div>
+                <div class="meta-item"><span class="label">🎭 النوع:</span>{{ movie.genres }}</div>
+                <div class="meta-item"><span class="label">🌍 البلد:</span>{{ movie.country }}</div>
+                <div class="meta-item" style="grid-column: 1 / -1;"><span class="label">🎬 الممثلون:</span>{{ movie.actors }}</div>
+            </div>
+                </div>
+            </div>
+
+            <div class="plot">
+                <strong>📝 الوصف:</strong>
+                <p>{{ movie.plot }}</p>
+            </div>
+            <div class="detail-actions">
+                <a href="{{ movie.imdb_link }}" target="_blank" rel="noopener noreferrer" class="link-btn">⭐ IMDb</a>
+                <a href="{{ movie.google_link }}" target="_blank" rel="noopener noreferrer" class="link-btn primary">🔍 Google</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,696 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:body>
+    <w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:r><w:t>Arabic Movie Recommendation System - Full Machine Learning Explanation</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Subtitle"/></w:pPr><w:r><w:t>Repository: graduation-Project-main | Generated for the graduation project machine learning documentation.</w:t></w:r></w:p>
+<w:p><w:r><w:t>This Word file documents every ML-related folder and flow in the project: data, preprocessing, feature engineering, training, evaluation, saved artifacts, Django inference, ranking, API exposure, and frontend consumption.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>1. Executive Summary</w:t></w:r></w:p>
+<w:p><w:r><w:t>The project uses a supervised pair-similarity recommendation model for Arabic movies. It starts from a cleaned CSV dataset, builds Arabic content features using genres, actors, country, title tokens, and plot words, converts that text into TF-IDF features, compresses them into dense SVD embeddings, then trains a RandomForest classifier to decide whether two movies are similar.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Main model type: RandomForest.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Algorithm label: supervised_pair_similarity.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Saved movie count used by the deployed model: 2698.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Raw CSV row count: 3428.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Embedding dimension: 128.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Classifier accuracy: 94.45%; precision: 93.26%; recall: 89.79%; F1: 91.49%.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Held-out recommendation Precision@10: 97.93%; average top-1 similarity score: 0.9320.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>2. ML File And Folder Map</w:t></w:r></w:p>
+<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/><w:tblInd w:w="120" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:left w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:right w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2600"/><w:gridCol w:w="1700"/><w:gridCol w:w="5060"/></w:tblGrid>
+<w:tr><w:trPr><w:tblHeader/></w:trPr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Path</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Role</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>What it contains</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>training/arabic_movies_clean.csv</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Dataset</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>The cleaned movie source table: Arabic/English titles, posters, dates, country, Arabic/English genres, rating, vote count, plot, actors, weighted rating, and TMDB poster URL.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>training/ml_core.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Core ML library</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Shared preprocessing, TF-IDF, SVD embeddings, pair generation, RandomForest training, metrics, artifact saving, and test evaluation.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>training/train.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Training entry point</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Runs the complete training pipeline: load data, split train/test, fit features on train only, build pairs, train classifier, evaluate, and save artifacts.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>training/models/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Saved model artifacts</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Production artifacts loaded by Django: metadata parquet, embeddings, model pickle, TF-IDF vectorizer, SVD model, title index, and config/metrics.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>recommender/services/ml_inference.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Runtime scoring</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Builds query-vs-all pair features and returns RandomForest similarity probabilities.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>recommender/services/ranking.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Post-ranking</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Blends ML similarity with rating/vote quality and diversifies results using MMR over genre overlap.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>recommender/views.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Django recommender engine</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Loads artifacts, normalizes Arabic text, matches movie/actor/genre/country/year/rating queries, calls ML inference, and formats results.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>recommender/http_api.py</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>JSON API layer</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Exposes recommendation, taste profile, trending, health, movie details, comments, and ratings endpoints for the React frontend.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>frontend/src/lib/api.ts</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Frontend API client</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Sends recommendation/taste/trending/movie requests and receives model outputs.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="2600" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>frontend/src/pages/*.tsx</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Frontend ML consumers</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5060" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Search, movie detail, movies hub, and watch-later pages display recommendations and model-derived movie cards.</w:t></w:r></w:p></w:tc>
+</w:tr>
+</w:tbl>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>3. Dataset</w:t></w:r></w:p>
+<w:p><w:r><w:t>The dataset file is training/arabic_movies_clean.csv. It contains 3428 rows before training filters are applied. The current header is:</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="CodeBlock"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="18"/></w:rPr><w:t>id,name_eg,name_ar,poster_url,date,country,genres_eg,genres_ar,rate,rate_count,plot,actors_eg,actors_ar,weighted_rating,new_poster_url</w:t></w:r></w:p>
+<w:p><w:r><w:t>Important fields used by the model:</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>name_ar becomes the deployed Arabic title field.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>name_eg is used as an English/search title when available.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>genres_ar, actors_ar, country, name_ar, and plot are converted into the model&apos;s content soup.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>rate and rate_count become vote_average and vote_count; they are also used later in hybrid ranking quality.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>poster_url and new_poster_url are not ML features, but they are preserved for UI output.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>4. Training Pipeline</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Load the CSV and normalize missing values.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Convert rating and vote count into numeric fields.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Prepare Arabic lists for genres, country, and actors.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Clean Arabic-only overview and title text.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Create a weighted content soup: genres x3, actors x2, country x2, title tokens x2, overview words x2.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Filter rows by vote-count quality threshold and remove weak/empty soups.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Drop duplicate titles.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Split data into train and test before fitting TF-IDF/SVD to reduce leakage.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Fit TF-IDF on the training soup using unigrams and bigrams.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Reduce TF-IDF vectors into dense SVD embeddings.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Create positive and negative movie pairs.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Train a balanced RandomForest classifier.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Evaluate classifier metrics and recommendation Precision@K.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Save model artifacts for Django runtime.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>5. Feature Engineering</w:t></w:r></w:p>
+<w:p><w:r><w:t>The main feature is the soup text. It is not a plain concatenation: the project intentionally repeats stronger identity signals. Genres are repeated 3 times, actors 2 times, country 2 times, title tokens 2 times, and plot words 2 times. This makes the TF-IDF representation care more about genre and cast than a single long plot paragraph.</w:t></w:r></w:p>
+<w:p><w:r><w:t>TF-IDF parameters: analyzer=word, ngram_range=(1,2), max_features=8000, min_df=2, sublinear_tf=True.</w:t></w:r></w:p>
+<w:p><w:r><w:t>SVD parameters: requested n_components=128, random_state=42. The implementation safely reduces the component count if the matrix has fewer rows/features.</w:t></w:r></w:p>
+<w:p><w:r><w:t>Pair features are built as [embedding_i, embedding_j, absolute_difference]. This lets the classifier see both movies independently and the distance pattern between them.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>6. Model Architecture</w:t></w:r></w:p>
+<w:p><w:r><w:t>The final supervised classifier is RandomForestClassifier with 120 trees, max_depth=20, min_samples_leaf=2, class_weight=&apos;balanced&apos;, n_jobs=-1, and random_state=42. It predicts whether a movie pair is similar.</w:t></w:r></w:p>
+<w:p><w:r><w:t>Positive labels are synthetic but structured: for each movie, the top-K cosine neighbors in embedding space are labeled as similar. Random non-neighbor movies are used as negative examples. This creates a supervised layer on top of content similarity.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>7. Accuracy And Evaluation</w:t></w:r></w:p>
+<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/><w:tblInd w:w="120" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:left w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:right w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="1900"/><w:gridCol w:w="1500"/><w:gridCol w:w="5960"/></w:tblGrid>
+<w:tr><w:trPr><w:tblHeader/></w:trPr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Metric</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Value</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Meaning</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Accuracy</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>94.45%</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Share of held-out pair labels predicted correctly by the RandomForest classifier.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Precision</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>93.26%</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Of pairs predicted similar, how many were labeled similar.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Recall</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>89.79%</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Of labeled-similar pairs, how many the model recovered.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>F1</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>91.49%</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Balanced harmonic mean of precision and recall.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Precision@10</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>97.93%</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Held-out recommendation quality: percentage of top-10 recommendations sharing at least one genre with each unseen test movie.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="1900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Avg top-1 similarity</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1500" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0.9320</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="5960" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Average model confidence for the best recommendation on unseen movies.</w:t></w:r></w:p></w:tc>
+</w:tr>
+</w:tbl>
+<w:p><w:r><w:t>Important caveat: the classifier labels are derived from cosine neighbors, not from human feedback. The metrics show consistency with the designed similarity target, while Precision@K adds a practical genre-overlap check on unseen movies.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>8. Saved Artifacts</w:t></w:r></w:p>
+<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/><w:tblInd w:w="120" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:left w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:right w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="3900"/><w:gridCol w:w="1700"/><w:gridCol w:w="3760"/></w:tblGrid>
+<w:tr><w:trPr><w:tblHeader/></w:trPr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Artifact</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Size</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Last written</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>c</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>o</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>n</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>m</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>o</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>v</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>1</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>3</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>m</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>o</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>v</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>3</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>r</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>e</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>c</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>3</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>1</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>s</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>v</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>d</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>4</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>9</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>t</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>f</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>i</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>t</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>i</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>t</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>.</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3900" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="1700" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>0</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="3760" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>2</w:t></w:r></w:p></w:tc>
+</w:tr>
+</w:tbl>
+<w:p><w:r><w:t>The deployed Django app reads these artifacts from MODEL_DIR. If the embeddings or recommendation_model.pkl file is missing, the app raises an error asking to run: cd training &amp;&amp; python train.py.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>9. Runtime Recommendation Flow</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Django starts and initializes MovieRecommender.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>The recommender loads movie_metadata.parquet, movie_embeddings.npy, recommendation_model.pkl, title_to_idx.json, and config.json.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>It builds normalized Arabic title maps, actor aliases, country maps, title details, and in-memory filter rows.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>When a query arrives, it extracts possible genres, title, actors, country, year, and minimum rating.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>If a known title is found, it scores that movie against all saved embeddings using the RandomForest probability of similarity.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Candidate results can still be filtered by actor, genre, country, year, and rating.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>The ranking layer blends similarity with rating and vote count, then applies MMR-style diversification so results are relevant but not repetitive.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>If no title is found, the app falls back to actor-only, genre-only, country-only, year-only, rating-only, or text-search behavior.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>10. Search Understanding</w:t></w:r></w:p>
+<w:p><w:r><w:t>The project is built for Arabic movie search. It normalizes Arabic spelling variants: Alef forms are unified, Alef Maksura becomes Yeh, Teh Marbuta becomes Heh, diacritics are removed, punctuation is removed, and whitespace is collapsed. This makes searches more forgiving.</w:t></w:r></w:p>
+<w:p><w:r><w:t>The query parser can understand: movie titles, actors, Arabic/English genre synonyms, countries, years from 1900s/2000s, and rating expressions such as &apos;rating 8&apos; or &apos;8/10&apos;.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>11. Ranking And Diversification</w:t></w:r></w:p>
+<w:p><w:r><w:t>The ML model produces similarity probabilities. The ranking helper then computes a hybrid quality score: similarity multiplied by small boosts from rating and log vote count. This avoids recommending only similar but very low-quality or barely-rated movies.</w:t></w:r></w:p>
+<w:p><w:r><w:t>After sorting, Maximal Marginal Relevance is applied with lambda_relevance=0.72. Relevance stays dominant, but genre redundancy is penalized so the list has controlled variety.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>12. API And Frontend Integration</w:t></w:r></w:p>
+<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="9360" w:type="dxa"/><w:tblInd w:w="120" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:left w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:right w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="D9E2F3"/></w:tblBorders><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="3200"/><w:gridCol w:w="6160"/></w:tblGrid>
+<w:tr><w:trPr><w:tblHeader/></w:trPr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Endpoint / Frontend</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/><w:shd w:fill="E8EEF5"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>Machine-learning role</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>POST /api/recommend/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Receives query and limit, requires auth, calls rec.get_recommendations(), returns recommendations.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>POST /api/taste-profile/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Turns quiz answers into genre/country/era/rating signals, picks a seed movie, then uses the same recommender.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>GET /api/trending/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Not ML similarity; ranks rows by rating/votes/year for top or new movies.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>GET /api/health/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Reports model_loaded, movies_loaded, model_type, accuracy, and F1.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>GET /api/movie/</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Uses the recommender&apos;s lookup/details layer, not pair scoring.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>frontend/src/lib/api.ts</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Defines recommendRequest, tasteProfileRequest, trendingMoviesRequest, movieDetailRequest.</w:t></w:r></w:p></w:tc>
+</w:tr>
+<w:tr>
+<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>SearchResultsPage / MovieDetailPage / MoviesShowsPage</w:t></w:r></w:p></w:tc>
+<w:tc><w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableText"/></w:pPr><w:r><w:t>Render recommendations, related movies, taste-profile movies, and trending rows.</w:t></w:r></w:p></w:tc>
+</w:tr>
+</w:tbl>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>13. Important Code With English Explanation</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.1 Arabic Text Cleaning</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="1338682"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="1" name="13_01_Arabic_Text_Cleaning.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="1" name="13_01_Arabic_Text_Cleaning.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="1338682"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: This function keeps only Arabic letters and whitespace, removes everything else, collapses repeated whitespace, and returns clean Arabic text. It protects TF-IDF from noisy punctuation, URLs, and non-Arabic fragments.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.2 Dataset Preparation And Weighted Soup</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="6004991"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="2" name="13_02_Dataset_Preparation_And_Weighted_Soup.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="2" name="13_02_Dataset_Preparation_And_Weighted_Soup.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage2"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="6004991"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: This function reads the CSV, converts rating/vote fields to numeric values, maps the original columns into the model&apos;s expected schema, splits genres/country/actors into clean token lists, filters low-quality records, creates the weighted soup, removes weak rows, and drops duplicate titles.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.3 TF-IDF Vectorization</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="1909267"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="3" name="13_03_TF_IDF_Vectorization.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="3" name="13_03_TF_IDF_Vectorization.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage3"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="1909267"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: TF-IDF converts each movie soup into a sparse numeric vector. Unigrams and bigrams capture individual words and two-word phrases. max_features limits the vocabulary to the strongest 8000 terms, and sublinear_tf reduces the effect of repeated terms.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.4 SVD Embeddings</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="1262907"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="4" name="13_04_SVD_Embeddings.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="4" name="13_04_SVD_Embeddings.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage4"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="1262907"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: TruncatedSVD compresses sparse TF-IDF vectors into dense embeddings. These embeddings are easier for pairwise ML scoring and reduce noise while preserving the main latent content dimensions.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.5 Pair Feature Construction</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="2194560"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="5" name="13_05_Pair_Feature_Construction.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="5" name="13_05_Pair_Feature_Construction.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage5"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="2194560"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: For every movie pair, the model receives the first embedding, the second embedding, and their absolute difference. This gives the classifier both item context and direct distance information.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.6 Training Pair Generation</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="6331306"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="6" name="13_06_Training_Pair_Generation.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="6" name="13_06_Training_Pair_Generation.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage6"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="6331306"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The function computes cosine similarity between embeddings. For each movie, top cosine neighbors become positive examples, while random non-neighbors become negative examples. This transforms recommendation into supervised binary pair classification.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.7 RandomForest Training And Metrics</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="5047488"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="7" name="13_07_RandomForest_Training_And_Metrics.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="7" name="13_07_RandomForest_Training_And_Metrics.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage7"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="5047488"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The classifier is trained on a stratified train/test split of pair examples. It uses balanced class weights and fixed random state. After fitting, it reports accuracy, precision, recall, and F1 on held-out pair examples.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.8 Runtime Similarity Scoring</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="2337206"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="8" name="13_08_Runtime_Similarity_Scoring.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="8" name="13_08_Runtime_Similarity_Scoring.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage8"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="2337206"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: At runtime, the selected movie embedding is paired with every movie embedding. The RandomForest probability for class 1 becomes the similarity score. The query movie itself is forced to -1 so it does not recommend itself.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.9 Artifact Saving</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5312917" cy="7680960"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="9" name="13_09_Artifact_Saving.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="9" name="13_09_Artifact_Saving.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage9"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5312917" cy="7680960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: This function writes every production artifact: metadata parquet, embeddings numpy array, TF-IDF vectorizer, SVD model, RandomForest model, title index, and config/metrics. Django depends on these files to run recommendations.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.10 Held-out Recommendation Evaluation</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5312917" cy="7680960"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="10" name="13_10_Held_out_Recommendation_Evaluation.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="10" name="13_10_Held_out_Recommendation_Evaluation.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage10"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5312917" cy="7680960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: This test evaluates unseen movies without refitting TF-IDF or SVD. Each test movie is transformed by the already-fitted train vectorizer/SVD, scored against train movies, and judged by genre-overlap Precision@K.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.11 Model Loading In Django</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="4673056" cy="7680960"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="11" name="13_11_Model_Loading_In_Django.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="11" name="13_11_Model_Loading_In_Django.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage11"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4673056" cy="7680960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The Django recommender loads all saved artifacts, reads config metrics, builds title indexes, actor aliases, country indexes, and CSV-backed detail maps. It also precomputes filter rows to avoid slow DataFrame iteration during requests.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.12 Query Recommendation Logic</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="4915331" cy="7680960"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="12" name="13_12_Query_Recommendation_Logic.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="12" name="13_12_Query_Recommendation_Logic.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage12"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4915331" cy="7680960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The query is decomposed into possible title, actor, genre, country, year, and rating constraints. If a movie title is found, the model scores similar movies. If filters are also present, they constrain the candidate set.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.13 Post-ranking MMR</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="3907465" cy="7680960"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="13" name="13_13_Post_ranking_MMR.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="13" name="13_13_Post_ranking_MMR.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage13"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="3907465" cy="7680960"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The ranking stage combines model relevance with rating and vote count, then uses MMR to reduce genre redundancy. This improves the final list by keeping strong matches while avoiding repetitive recommendations.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.14 Recommendation API</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="4340542"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="14" name="13_14_Recommendation_API.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="14" name="13_14_Recommendation_API.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage14"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="4340542"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: The API validates authentication, checks model availability, reads JSON input, validates query and limit, calls the recommender, and returns JSON to the React app.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading2"/></w:pPr><w:r><w:t>13.15 Taste Profile API</w:t></w:r></w:p>
+<w:p>
+  <w:pPr><w:spacing w:before="80" w:after="120"/></w:pPr>
+  <w:r>
+    <w:drawing>
+      <wp:inline distT="0" distB="0" distL="0" distR="0">
+        <wp:extent cx="5760720" cy="6495434"/>
+        <wp:effectExtent l="0" t="0" r="0" b="0"/>
+        <wp:docPr id="15" name="13_15_Taste_Profile_API.png"/>
+        <wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>
+        <a:graphic>
+          <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+            <pic:pic>
+              <pic:nvPicPr><pic:cNvPr id="15" name="13_15_Taste_Profile_API.png"/><pic:cNvPicPr/></pic:nvPicPr>
+              <pic:blipFill><a:blip r:embed="rIdImage15"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+              <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="5760720" cy="6495434"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+            </pic:pic>
+          </a:graphicData>
+        </a:graphic>
+      </wp:inline>
+    </w:drawing>
+  </w:r>
+</w:p>
+<w:p><w:r><w:t>English explanation: Taste answers are converted into weighted genre, country, era, and rating signals. These signals choose a strong seed movie, and the normal recommender generates movies from that seed.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>14. Strengths</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Good Arabic normalization improves matching for Arabic spelling variants.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Train/test split happens before TF-IDF and SVD fitting, reducing feature leakage.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>The model uses content, cast, country, title, and plot signals together.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>RandomForest probabilities are easy to deploy and fast enough for all-vs-one scoring on this dataset size.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Ranking combines similarity with quality signals and result diversity.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>The API exposes health metrics so the frontend/backend can verify model state.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>15. Limitations And Notes</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Labels are generated from cosine similarity, not from user behavior or human-labeled similar movies.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Precision@K is genre-overlap based, so it measures topical relevance more than true user satisfaction.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Saved artifacts contain 2698 deployed train movies while the CSV contains 3428 rows; the difference comes from the train/test split and filtering/deduplication process.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>The model does not currently retrain from comments, ratings, or watch-later behavior.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Actor/country/genre-only searches are filter-based, not RandomForest similarity scoring.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>The current frontend displays the results but does not send implicit feedback back into model training.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>16. How To Retrain</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Open a terminal in the repository.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Go to the training folder.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="CodeBlock"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="18"/></w:rPr><w:t>cd training</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="CodeBlock"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/><w:sz w:val="18"/></w:rPr><w:t>python train.py</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>The script writes updated artifacts into training/models.</w:t></w:r></w:p>
+<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:r><w:t>Restart Django so MovieRecommender reloads the new artifacts.</w:t></w:r></w:p>
+<w:p><w:r><w:t>If Python is not available in PATH, install/activate the project Python environment first.</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>17. Final ML Summary</w:t></w:r></w:p>
+<w:p><w:r><w:t>This is a hybrid Arabic movie recommender: content-based feature engineering creates embeddings, supervised RandomForest pair classification learns similarity probabilities, and ranking helpers improve practical output quality. The deployed model is measured at 94.45% pair-classification accuracy and 97.93% held-out Precision@10 by genre overlap.</w:t></w:r></w:p>
+    <w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>
+  </w:body>
+</w:document>
